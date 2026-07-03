@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VCash | Compra y venta de dólares online en Perú</title>
+<meta name="description" content="VCash — Casa de cambio digital peruana. Compra y vende dólares al mejor tipo de cambio, de forma segura y en minutos." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f4d38'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<!-- ===================== TOASTS ===================== -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#main" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h12M6 8h9M6 16h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      VCash
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#como-funciona">¿Cómo realizar una operación?</a>
+      <a href="#contacto">Escríbenos</a>
+    </nav>
+
+    <div class="header-actions" id="guestActions">
+      <button class="btn btn-outline" id="btnOpenLogin" type="button">Iniciar sesión</button>
+      <button class="btn btn-primary" id="btnOpenRegister" type="button">Regístrate</button>
+    </div>
+
+    <div class="header-actions hidden" id="userActions">
+      <button class="user-chip" id="btnGoDashboard" type="button">
+        <span class="avatar" id="userAvatarInitial">U</span>
+        <span class="user-name" id="userChipName">Usuario</span>
+      </button>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== LANDING (pública) ===================== -->
+  <div id="landingView">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Compra y vende dólares <span>al instante</span>, sin salir de casa</h1>
+        <p>VCash es la casa de cambio digital peruana con el mejor tipo de cambio USD/PEN, transferencias seguras y atención personalizada.</p>
+        <div class="hero-badges">
+          <span class="hero-badge">🔒 Operaciones 100% seguras</span>
+          <span class="hero-badge">⚡ Abono en minutos</span>
+          <span class="hero-badge">💬 Soporte por WhatsApp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="calculator-wrap">
+      <div class="calculator-card card" id="calculatorCard">
+
+        <div class="op-toggle" role="tablist" aria-label="Tipo de operación">
+          <button type="button" class="active" id="tabVenta" data-op="venta" role="tab" aria-selected="true">Vendemos dólares</button>
+          <button type="button" id="tabCompra" data-op="compra" role="tab" aria-selected="false">Compramos dólares</button>
+        </div>
+
+        <div class="rate-banner">
+          <div class="rate-item">
+            <div class="rate-label">Compra</div>
+            <div class="rate-value" id="rateCompra">--</div>
+          </div>
+          <div class="rate-divider"></div>
+          <div class="rate-item">
+            <div class="rate-label">Venta</div>
+            <div class="rate-value" id="rateVenta">--</div>
+          </div>
+        </div>
+
+        <div class="rate-status">
+          <span class="live-dot"></span>
+          <span id="rateUpdatedText">Actualizando tipo de cambio…</span>
+        </div>
+
+        <div class="calc-field" id="fieldSendWrap">
+          <label for="inputSend">Tú envías</label>
+          <div class="calc-field-row">
+            <input type="text" inputmode="decimal" id="inputSend" placeholder="0.00" autocomplete="off" />
+            <span class="currency-pill" id="pillSend">🇵🇪 PEN</span>
+          </div>
+        </div>
+
+        <div class="calc-swap">
+          <button type="button" id="btnSwapOp" aria-label="Invertir operación" title="Invertir operación">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="calc-field" id="fieldReceiveWrap">
+          <label for="inputReceive">Tú recibes</label>
+          <div class="calc-field-row">
+            <input type="text" inputmode="decimal" id="inputReceive" placeholder="0.00" autocomplete="off" />
+            <span class="currency-pill" id="pillReceive">🇺🇸 USD</span>
+          </div>
+        </div>
+
+        <div class="calc-note">
+          <span>💡</span>
+          <span>Consulta por tipo de cambio especial para montos mayores a US$ 5,000.</span>
+        </div>
+
+        <div class="calc-cta">
+          <button class="btn btn-primary btn-block" id="btnStartOperation" type="button">Iniciar operación</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRÁFICO TRADINGVIEW -->
+    <section class="chart-section" id="grafico">
+      <div class="container">
+        <span class="eyebrow" style="display:block;text-align:center;margin:0 auto 10px;width:fit-content;">Mercado en vivo</span>
+        <h2 class="section-title">Sigue la cotización del dólar en tiempo real</h2>
+        <p class="section-subtitle">Visualiza la tendencia internacional del par USD/PEN con datos provistos por TradingView.</p>
+
+        <div class="chart-card card">
+          <div id="tradingview-widget-container"></div>
+        </div>
+        <p class="chart-caption">Cotización internacional referencial del USDPEN</p>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="steps-section" id="como-funciona">
+      <div class="container">
+        <h2 class="section-title">¿Cómo realizar una operación?</h2>
+        <p class="section-subtitle">En solo 4 pasos conviertes tus dólares o soles de forma segura.</p>
+        <div class="steps-grid">
+          <div class="step-card card">
+            <div class="step-num">1</div>
+            <h3>Regístrate</h3>
+            <p>Crea tu cuenta gratis en menos de 2 minutos.</p>
+          </div>
+          <div class="step-card card">
+            <div class="step-num">2</div>
+            <h3>Cotiza</h3>
+            <p>Ingresa el monto y confirma el tipo de cambio.</p>
+          </div>
+          <div class="step-card card">
+            <div class="step-num">3</div>
+            <h3>Transfiere</h3>
+            <p>Realiza la transferencia a la cuenta indicada en 7 minutos.</p>
+          </div>
+          <div class="step-card card">
+            <div class="step-num">4</div>
+            <h3>Recibe tu cambio</h3>
+            <p>Validamos tu operación y abonamos a tu cuenta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES / CONFIANZA -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="section-title">Confianza y seguridad en cada operación</h2>
+        <div class="features-grid">
+          <div class="feature-card card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Seguridad garantizada</h3>
+            <p>Verificamos cada transferencia antes de abonar tu cambio.</p>
+          </div>
+          <div class="feature-card card">
+            <div class="feature-icon">📈</div>
+            <h3>Mejor tipo de cambio</h3>
+            <p>Tipos de cambio competitivos actualizados constantemente.</p>
+          </div>
+          <div class="feature-card card">
+            <div class="feature-icon">⚡</div>
+            <h3>Rapidez</h3>
+            <p>Abonos en minutos luego de validar tu transferencia.</p>
+          </div>
+          <div class="feature-card card">
+            <div class="feature-icon">💬</div>
+            <h3>Soporte real</h3>
+            <p>Te acompañamos por WhatsApp durante toda la operación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== DASHBOARD (usuario logueado) ===================== -->
+  <div class="dashboard hidden" id="dashboardView">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-user">
+        <span class="avatar" id="sidebarAvatar">U</span>
+        <div>
+          <div class="name" id="sidebarUserName">Usuario</div>
+          <div class="doc" id="sidebarUserDoc">DNI ---</div>
+        </div>
+      </div>
+
+      <button class="side-link" data-view="operar">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Inicia tu operación
+      </button>
+      <button class="side-link" data-view="operaciones">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/></svg>
+        Mis operaciones
+      </button>
+
+      <button class="side-link side-group-toggle" id="toggleCuentas">
+        <span style="display:flex;align-items:center;gap:12px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></svg>
+          Mis cuentas
+        </span>
+        <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="side-submenu hidden" id="submenuCuentas">
+        <button class="side-link" data-view="cuentas-propias">Cuentas propias</button>
+        <button class="side-link" data-view="cuentas-terceros">Cuentas terceros</button>
+        <button class="side-link" data-view="agregar-cuenta">Agregar cuenta</button>
+      </div>
+
+      <button class="side-link" data-view="perfil">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Mi perfil
+      </button>
+
+      <button class="side-link side-group-toggle" id="toggleEmpresas">
+        <span style="display:flex;align-items:center;gap:12px;">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="1" stroke="currentColor" stroke-width="2"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2M8 16h2M14 16h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Mis empresas
+        </span>
+        <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="side-submenu hidden" id="submenuEmpresas">
+        <button class="side-link" data-view="agregar-empresa">Agregar empresa</button>
+        <button class="side-link" data-view="mis-empresas">Mis empresas</button>
+      </div>
+
+      <div class="sidebar-logout">
+        <button class="btn btn-outline btn-block" id="btnLogout" type="button">Salir</button>
+      </div>
+    </aside>
+
+    <section class="dashboard-main">
+      <div class="dashboard-main-inner" id="dashboardContent">
+        <!-- Contenido renderizado dinámicamente por app.js -->
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" id="contacto">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 12h12M6 8h9M6 16h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          VCash
+        </div>
+        <p style="font-size:0.85rem;max-width:260px;">Casa de cambio digital peruana especializada en el par USD/PEN. Rápido, seguro y confiable.</p>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+          <li><a href="#grafico">Tipo de cambio</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Escríbenos</h4>
+        <ul>
+          <li>📧 hola@vcash.pe</li>
+          <li>📞 +51 999 888 777</li>
+          <li>📍 Lima, Perú</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 VCash Perú SAC. Todos los derechos reservados.</span>
+      <span>Operación de cambio de divisas — Producto único USD/PEN</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WHATSAPP FLOTANTE ===================== -->
+<div class="whatsapp-float" id="whatsappFloat">
+  <div class="whatsapp-tooltip">¿Necesitas ayuda con tu operación? Escríbenos por WhatsApp</div>
+  <a class="whatsapp-btn" id="whatsappBtn" href="https://wa.me/51999888777?text=Hola%20VCash%2C%20necesito%20ayuda%20con%20mi%20operaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.702 4.607 1.912 6.472L4 29l7.727-1.867A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm0 21.6a9.56 9.56 0 0 1-4.878-1.34l-.35-.207-4.586 1.108 1.127-4.47-.228-.362A9.56 9.56 0 1 1 25.6 15c0 5.302-4.298 9.6-9.599 9.6zm5.29-7.17c-.29-.145-1.712-.845-1.977-.942-.265-.096-.458-.145-.65.145-.192.29-.746.942-.915 1.136-.169.193-.337.217-.626.072-.29-.145-1.223-.451-2.33-1.437-.861-.768-1.443-1.716-1.612-2.006-.169-.29-.018-.446.127-.59.13-.13.29-.338.434-.507.145-.169.193-.29.29-.483.096-.193.048-.362-.024-.507-.072-.145-.65-1.567-.892-2.146-.235-.564-.474-.488-.65-.497l-.554-.01c-.192 0-.507.072-.772.362-.265.29-1.012.99-1.012 2.412 0 1.423 1.036 2.797 1.18 2.99.145.193 2.04 3.115 4.945 4.368.691.298 1.23.476 1.65.61.693.22 1.324.189 1.823.115.556-.083 1.712-.7 1.953-1.375.242-.676.242-1.255.169-1.375-.072-.121-.265-.193-.554-.338z" fill="#ffffff"/></svg>
+  </a>
+</div>
+
+<!-- ===================== MODAL: LOGIN ===================== -->
+<div class="modal-overlay" id="modalLogin">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-header">
+      <h2 id="loginTitle">Inicia sesión</h2>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-subtitle">Ingresa a tu cuenta VCash para continuar con tu operación.</p>
+      <div id="loginAlertSlot"></div>
+      <form id="loginForm" novalidate>
+        <div class="form-group" id="grpLoginEmail">
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" class="form-control" id="loginEmail" placeholder="tucorreo@ejemplo.com" autocomplete="email" />
+          <span class="field-error">⚠ Ingresa un correo válido.</span>
+        </div>
+        <div class="form-group" id="grpLoginPassword">
+          <label for="loginPassword">Contraseña</label>
+          <div class="password-field">
+            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" class="password-toggle" data-toggle-pass="loginPassword">Ver</button>
+          </div>
+          <span class="field-error">⚠ Ingresa tu contraseña.</span>
+        </div>
+        <div style="text-align:right;margin-bottom:16px;">
+          <button type="button" class="link-btn" id="btnForgotPassword">¿Olvidaste tu contraseña?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="btnLoginSubmit">
+          <span>Ingresar</span>
+        </button>
+      </form>
+      <p class="form-footer-text">¿Aún no tienes cuenta? <button class="link-btn" id="goToRegister">Regístrate aquí</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: RECUPERAR CONTRASEÑA ===================== -->
+<div class="modal-overlay" id="modalForgot">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+    <div class="modal-header">
+      <h2 id="forgotTitle">Recuperar contraseña</h2>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="forgotAlertSlot"></div>
+      <p class="modal-subtitle">Ingresa tu correo y te enviaremos instrucciones para restablecer tu contraseña.</p>
+      <form id="forgotForm" novalidate>
+        <div class="form-group" id="grpForgotEmail">
+          <label for="forgotEmail">Correo electrónico</label>
+          <input type="email" class="form-control" id="forgotEmail" placeholder="tucorreo@ejemplo.com" />
+          <span class="field-error">⚠ Ingresa un correo válido.</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Enviar instrucciones</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: REGISTRO ===================== -->
+<div class="modal-overlay" id="modalRegister">
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+    <div class="modal-header">
+      <h2 id="registerTitle">Crea tu cuenta VCash</h2>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-subtitle">Completa tus datos para empezar a operar de forma segura.</p>
+      <div id="registerAlertSlot"></div>
+      <form id="registerForm" novalidate>
+        <div class="form-row">
+          <div class="form-group" id="grpNombres">
+            <label for="regNombres">Nombres</label>
+            <input type="text" class="form-control" id="regNombres" placeholder="Juan Carlos" />
+            <span class="field-error">⚠ Ingresa tus nombres.</span>
+          </div>
+          <div class="form-group" id="grpApellidos">
+            <label for="regApellidos">Apellidos</label>
+            <input type="text" class="form-control" id="regApellidos" placeholder="Pérez Ramos" />
+            <span class="field-error">⚠ Ingresa tus apellidos.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="grpTipoDoc">
+            <label for="regTipoDoc">Tipo de documento</label>
+            <select class="form-control" id="regTipoDoc">
+              <option value="">Selecciona…</option>
+              <option value="DNI">DNI</option>
+              <option value="CE">Carnet de Extranjería</option>
+              <option value="PAS">Pasaporte</option>
+            </select>
+            <span class="field-error">⚠ Selecciona un tipo de documento.</span>
+          </div>
+          <div class="form-group" id="grpNumDoc">
+            <label for="regNumDoc">Número de documento</label>
+            <input type="text" class="form-control" id="regNumDoc" placeholder="Ej. 71234567" inputmode="numeric" />
+            <span class="field-error">⚠ Ingresa un número de documento válido.</span>
+          </div>
+        </div>
+
+        <div class="form-group" id="grpOcupacion">
+          <label for="regOcupacion">Ocupación</label>
+          <input type="text" class="form-control" id="regOcupacion" placeholder="Ej. Ingeniero, comerciante, estudiante…" />
+          <span class="field-error">⚠ Ingresa tu ocupación.</span>
+        </div>
+
+        <div class="form-group" id="grpPep">
+          <label>¿Es Ud. una persona expuesta políticamente? (P.E.P.)</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="pep" value="si" /> Sí</label>
+            <label class="radio-option"><input type="radio" name="pep" value="no" /> No</label>
+          </div>
+          <span class="field-error">⚠ Selecciona una opción.</span>
+        </div>
+
+        <div class="form-group" id="grpCelular">
+          <label for="regCelular">Celular</label>
+          <div class="phone-group">
+            <select class="form-control" id="regPrefijo">
+              <option value="+51">🇵🇪 +51</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+34">🇪🇸 +34</option>
+              <option value="+52">🇲🇽 +52</option>
+              <option value="+57">🇨🇴 +57</option>
+              <option value="+56">🇨🇱 +56</option>
+            </select>
+            <input type="text" class="form-control" id="regCelular" placeholder="987 654 321" inputmode="numeric" />
+          </div>
+          <span class="field-error">⚠ Ingresa un número de celular válido.</span>
+        </div>
+
+        <div class="form-group" id="grpEmail">
+          <label for="regEmail">Correo electrónico</label>
+          <input type="email" class="form-control" id="regEmail" placeholder="tucorreo@ejemplo.com" />
+          <span class="field-error">⚠ Ingresa un correo válido.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="grpPassword">
+            <label for="regPassword">Contraseña</label>
+            <div class="password-field">
+              <input type="password" class="form-control" id="regPassword" placeholder="Mínimo 8 caracteres" />
+              <button type="button" class="password-toggle" data-toggle-pass="regPassword">Ver</button>
+            </div>
+            <span class="field-error">⚠ Mínimo 8 caracteres, con letras y números.</span>
+          </div>
+          <div class="form-group" id="grpPassword2">
+            <label for="regPassword2">Confirmar contraseña</label>
+            <div class="password-field">
+              <input type="password" class="form-control" id="regPassword2" placeholder="Repite tu contraseña" />
+              <button type="button" class="password-toggle" data-toggle-pass="regPassword2">Ver</button>
+            </div>
+            <span class="field-error">⚠ Las contraseñas no coinciden.</span>
+          </div>
+        </div>
+
+        <div class="form-group" id="grpTerms">
+          <label class="checkbox-row">
+            <input type="checkbox" id="regTerms" />
+            <span>Acepto los <a href="#" style="color:var(--color-blue-700);font-weight:700;">Términos y Condiciones</a> y la Política de Privacidad de VCash.</span>
+          </label>
+          <span class="field-error">⚠ Debes aceptar los términos para continuar.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Crear cuenta</button>
+      </form>
+      <p class="form-footer-text">¿Ya tienes cuenta? <button class="link-btn" id="goToLogin">Inicia sesión</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: AGREGAR CUENTA BANCARIA ===================== -->
+<div class="modal-overlay" id="modalAddAccount">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addAccountTitle">
+    <div class="modal-header">
+      <h2 id="addAccountTitle">Agregar cuenta bancaria</h2>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="addAccountAlertSlot"></div>
+      <form id="addAccountForm" novalidate>
+        <div class="form-group" id="grpAccTipoTitular">
+          <label>Tipo de cuenta</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="accTitularType" value="propia" checked /> Cuenta propia</label>
+            <label class="radio-option"><input type="radio" name="accTitularType" value="tercero" /> Cuenta de tercero</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="grpAccBanco">
+            <label for="accBanco">Banco</label>
+            <select class="form-control" id="accBanco">
+              <option value="">Selecciona…</option>
+              <option>BCP</option>
+              <option>BBVA</option>
+              <option>Interbank</option>
+              <option>Scotiabank</option>
+              <option>Banco de la Nación</option>
+              <option>BanBif</option>
+              <option>Pichincha</option>
+            </select>
+            <span class="field-error">⚠ Selecciona un banco.</span>
+          </div>
+          <div class="form-group" id="grpAccTipoCuenta">
+            <label for="accTipoCuenta">Tipo de cuenta</label>
+            <select class="form-control" id="accTipoCuenta">
+              <option value="">Selecciona…</option>
+              <option>Cuenta de ahorros</option>
+              <option>Cuenta corriente</option>
+            </select>
+            <span class="field-error">⚠ Selecciona el tipo de cuenta.</span>
+          </div>
+        </div>
+
+        <div class="form-group" id="grpAccMoneda">
+          <label for="accMoneda">Moneda</label>
+          <select class="form-control" id="accMoneda">
+            <option value="">Selecciona…</option>
+            <option value="PEN">Soles (PEN)</option>
+            <option value="USD">Dólares (USD)</option>
+          </select>
+          <span class="field-error">⚠ Selecciona la moneda.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" id="grpAccNumero">
+            <label for="accNumero">Número de cuenta</label>
+            <input type="text" class="form-control" id="accNumero" placeholder="Ej. 194-1234567-0-11" />
+            <span class="field-error">⚠ Ingresa el número de cuenta.</span>
+          </div>
+          <div class="form-group" id="grpAccCci">
+            <label for="accCci">CCI</label>
+            <input type="text" class="form-control" id="accCci" placeholder="20 dígitos" inputmode="numeric" />
+            <span class="field-error">⚠ El CCI debe tener 20 dígitos.</span>
+          </div>
+        </div>
+
+        <div class="form-group" id="grpAccTitular">
+          <label for="accTitular">Titular de la cuenta</label>
+          <input type="text" class="form-control" id="accTitular" placeholder="Nombre completo del titular" />
+          <span class="field-error">⚠ Ingresa el nombre del titular.</span>
+        </div>
+
+        <div class="form-group" id="grpAccDocTitular">
+          <label for="accDocTitular">Documento del titular</label>
+          <input type="text" class="form-control" id="accDocTitular" placeholder="DNI / CE / Pasaporte" />
+          <span class="field-error">⚠ Ingresa el documento del titular.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Guardar cuenta</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: AGREGAR EMPRESA ===================== -->
+<div class="modal-overlay" id="modalAddCompany">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addCompanyTitle">
+    <div class="modal-header">
+      <h2 id="addCompanyTitle">Agregar empresa</h2>
+      <button class="modal-close" data-close-modal>✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="addCompanyAlertSlot"></div>
+      <form id="addCompanyForm" novalidate>
+        <div class="form-group" id="grpEmpRazon">
+          <label for="empRazon">Razón social</label>
+          <input type="text" class="form-control" id="empRazon" placeholder="VCash Trading S.A.C." />
+          <span class="field-error">⚠ Ingresa la razón social.</span>
+        </div>
+        <div class="form-group" id="grpEmpRuc">
+          <label for="empRuc">RUC</label>
+          <input type="text" class="form-control" id="empRuc" placeholder="20123456789" inputmode="numeric" />
+          <span class="field-error">⚠ El RUC debe tener 11 dígitos.</span>
+        </div>
+        <div class="form-group" id="grpEmpRepresentante">
+          <label for="empRepresentante">Representante legal</label>
+          <input type="text" class="form-control" id="empRepresentante" placeholder="Nombre completo" />
+          <span class="field-error">⚠ Ingresa el representante legal.</span>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="grpEmpEmail">
+            <label for="empEmail">Correo de la empresa</label>
+            <input type="email" class="form-control" id="empEmail" placeholder="contacto@empresa.com" />
+            <span class="field-error">⚠ Ingresa un correo válido.</span>
+          </div>
+          <div class="form-group" id="grpEmpTelefono">
+            <label for="empTelefono">Teléfono</label>
+            <input type="text" class="form-control" id="empTelefono" placeholder="01 234 5678" />
+            <span class="field-error">⚠ Ingresa un teléfono válido.</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Guardar empresa</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: FLUJO DE OPERACIÓN (WIZARD) ===================== -->
+<div class="modal-overlay" id="modalOperation">
+  <div class="modal modal-xl" role="dialog" aria-modal="true" aria-labelledby="opTitle">
+    <div class="modal-header">
+      <h2 id="opTitle">Nueva operación de cambio</h2>
+      <button class="modal-close" id="btnCloseOperation">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="op-steps" id="opSteps">
+        <div class="op-step-dot active" data-step="1">Resumen</div>
+        <div class="op-step-dot" data-step="2">Transferencia</div>
+        <div class="op-step-dot" data-step="3">Comprobante</div>
+        <div class="op-step-dot" data-step="4">Resultado</div>
+      </div>
+      <div id="opStepContent"><!-- Renderizado dinámico por app.js --></div>
+    </div>
+  </div>
+</div>
+
+<!-- TradingView Widget script -->
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
