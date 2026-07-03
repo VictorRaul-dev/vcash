@@ -899,6 +899,16 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
   background: var(--color-bg);
 }
 
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  top: var(--header-height);
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 140;
+}
+.sidebar-backdrop.open { display: block; }
+
 .sidebar {
   background: var(--color-white);
   border-right: 1px solid var(--color-border);
@@ -1221,18 +1231,9 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     box-shadow: var(--shadow-lg);
   }
   .sidebar.open { transform: translateX(0); }
-  .sidebar-backdrop {
-    display: none;
-    position: fixed; inset: 0; top: var(--header-height);
-    background: rgba(0,0,0,0.35);
-    z-index: 140;
-  }
-  .sidebar-backdrop.open { display: block; }
   .account-card-list, .profile-grid { grid-template-columns: 1fr; }
   .stat-grid { grid-template-columns: 1fr; }
-}
 
-@media (max-width: 760px) {
   .main-nav { display: none; }
   .main-nav.mobile-open {
     display: flex;
@@ -1250,6 +1251,9 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
   .nav-toggle.is-active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
   .nav-toggle.is-active span:nth-child(2) { opacity: 0; }
   .nav-toggle.is-active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+}
+
+@media (max-width: 760px) {
   .calculator-wrap { margin-top: -120px; }
   .form-row { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 200px; }
